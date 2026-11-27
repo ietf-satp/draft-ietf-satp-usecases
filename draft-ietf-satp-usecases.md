@@ -322,15 +322,6 @@ informative:
   RFC2250: RFC2250
   RFC2435: RFC2435
   RFC6683: RFC6683
-  SATA:
-    author:
-    - ins: T. Hardjono
-    - ins: M. Hargreaves
-    - ins: N. Smith
-    - ins: V. Ramakrishna
-    date: February 2026
-    target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
-    title: Secure Asset Transfer (SAT) Interoperability Architecture, IETF, draft-ietf-satp-architecture-09
   SKYC:
     author:
     - ins: M. Curry
@@ -408,6 +399,15 @@ normative:
   RFC1034: RFC1034
   RFC1035: RFC1035
   RFC5730: RFC5730
+  SATA:
+    author:
+    - ins: T. Hardjono
+    - ins: M. Hargreaves
+    - ins: N. Smith
+    - ins: V. Ramakrishna
+    date: October 2026
+    target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
+    title: Secure Asset Transfer (SAT) Interoperability Architecture, IETF, draft-ietf-satp-architecture-10
   SATP:
     author:
     - ins: M. Hargreaves
@@ -415,9 +415,9 @@ normative:
     - ins: R. Belchior
     - ins: V. Ramakrishna
     - ins: A. Chiriac
-    date: July 2026
+    date: October 2026
     target: https://datatracker.ietf.org/doc/draft-ietf-satp-core/
-    title: Secure Asset Transfer Protocol (SATP) Core, IETF, draft-ietf-satp-core-16
+    title: Secure Asset Transfer Protocol (SATP) Core, IETF, draft-ietf-satp-core-17
 
 --- abstract
 
@@ -490,7 +490,7 @@ Propose |              | Request       Dispatch   |     | Upload
 ~~~
 {: #trade-bill-figure}
 
-An exporter who belongs to both systems must produce a valid bill of lading in the trade finance network to enforce a payment from the buyer to fulfil the terms of the letter of credit. But this bill, which serves as evidence of a shipping consignment's dispatch via a carrier, lies in the other, i.e., trade logistics, network.  The two networks must therefore be interoperable in such a way that the logistics network can share a bill with the finance network along with independently verifiable proof of authenticity. Otherwise, the trade finance network's workflow must trust that the exporter is acting in good faith and supplying genuine bills of lading, which adds insecurity. This interoperation, which involves sharing of network data, can be extrapolated to other scenarios involving the two networks. The trade logistics network can require an exporter to produce a valid letter of credit from the trade finance network before permitting a consignment record creation. Both these cross-network data sharing {{Abebe19}} {{HLC}} instances are illustrated in Figure 2.
+An exporter who belongs to both systems must produce a valid bill of lading in the trade finance network to enforce a payment from the buyer to fulfil the terms of the letter of credit. But this bill, which serves as evidence of a shipping consignment's dispatch via a carrier, lies in the other, i.e., trade logistics, network.  The two networks must therefore be interoperable in such a way that the logistics network can share a bill with the finance network along with independently verifiable proof of authenticity. Otherwise, the trade finance network's workflow must trust that the exporter is acting in good faith and supplying genuine bills of lading, which adds insecurity. This interoperation, which involves sharing of network data, can be extrapolated to other scenarios involving the two networks. The trade logistics network can require an exporter to produce a valid letter of credit from the trade finance network before permitting a consignment record creation. Both these cross-network data sharing {{Abebe19}} {{HLC}} instances are illustrated in Figure 2. Implementation of these scenarios will require a variation of the Secure Asset Transfer Protocol {{SATP}} for the data sharing interoperability mode described in the SATP architecture specification {{SATA}}. A data sharing protocol specification is left to future work, though it will be designed in accordance with the SATP architecture and use SATP gateways for message communication.
 
 ~~~
            +----------+    1 Agree on      +----------+
@@ -498,18 +498,18 @@ An exporter who belongs to both systems must produce a valid bill of lading in t
            +----------+   Purchase Order   +----------+
 
   +------------+
-  | Exporter's |  +----------+             +---------------------+
-  |    Bank    |  | Exporter |             |       Exporter      |
-  +------------+  +----------+             +---------------------+
-        | |                                   | |              |
-   4    | |   12                       5      | |      7       |   9
-Approve | | Request                  Book     | |   Create     | Accept
-  L/C   | |   L/C                 Consignment | | Consignment  |  B/L
-        | |                                   | |              |
-        | |             ___________________   | |              |
-        | |            |                   |  | |              |
-        | |            |    11 Share B/L   |  | |              |
-        V V            V                   |  V V              V
+  | Exporter's |        +------------------------------------------+
+  |    Bank    |        |                 Exporter                 |
+  +------------+        +------------------------------------------+
+        | |                                 | |              |
+   4    | |    12                    5      | |      7       |   9
+Approve | | Request                Book     | |   Create     | Accept
+  L/C   | | Payment             Consignment | | Consignment  |  B/L
+        | |                                 | |              |
+        | |            __________________   | |              |
+        | |           |                  |  | |              |
+        | |           |   11 Share B/L   |  | |              |
+        V V           V                  |  V V              V
 +-------------------------------+    +-------------------------------+
 |     Trade Finance Network     |    |    Trade Logistics Network    |
 +-------------------------------+    +-------------------------------+
@@ -530,15 +530,15 @@ Propose |              | Request        Dispatch   |     | Upload
 
 Asset transfers among trade networks: In the preceding example, letters of credit and bills of lading represent portions of state of the larger export-import workflow. But these documents are also digital assets in their own rights.
 
-A bill of lading can serve as title to the consignment of goods being shipped, and hence can be traded as a security or used as collateral against debt obligations in the financial market. Hence, Step 11 in Figure 2 may well be embodied by the transfer rather than the sharing of state of a bill so that it ceases to remain on the Trade Logistics Network ledger and instead belongs to the Seller's Bank on the Trade Finance Network's ledger.
+A bill of lading can serve as title to the consignment of goods being shipped, and hence can be traded as a security or used as collateral against debt obligations in the financial market. Hence, Step 11 in Figure 2 may well be embodied by the transfer rather than the sharing of state of a bill so that it ceases to remain on the Trade Logistics Network ledger and instead belongs to the Seller's Bank on the Trade Finance Network's ledger. This can be implemented using the SATP core protocol {{SATP}}.
 
-A letter of credit may also assume the properties of a digital asset in certain situations. Consider the case of an importer who wishes to move their business to a different trade finance network and maintain their records on that network's ledger. The banks and the exporter can be assumed to participate in the second trade finance network as well, which exists to serve a different clientele. The importer needs to be able to move its letter of credit state to the other network and resume the trade workflow after migration. This requires the ability to transfer the letter in the form of a digital asset from one trade finance network to another.
+A letter of credit may also assume the properties of a digital asset in certain situations. Consider the case of an importer who wishes to move their business to a different trade finance network and maintain their records on that network's ledger. The banks and the exporter can be assumed to participate in the second trade finance network as well, which exists to serve a different clientele. The importer needs to be able to move its letter of credit state to the other network and resume the trade workflow after migration. This requires the ability to transfer the letter in the form of a digital asset from one trade finance network to another, which can be fulfilled using SATP.
 
 ## Tracking Food Shipments
 
 {: #trade-sc-tracking}
 
-The use case linking a trade finance network with a trade logistics network can be augmented by adding a food tracking network to the mix. Such a network, also built as an asset network on a DLT, connects producers, suppliers, manufactures, and retailers, who participate in food supply chains {{IFT}}. Purchase orders, like those negotiated between producers and retailers, and which are illustrated as negotiated between exporter and importers in Figure 2, are recorded in this network's ledger. For quality control, its business workflow will track at periodic intervals the state (e.g., temperature and humidity) of containers carrying, for example, produce from farm to source port and from destination port to warehouse. The trade logistics network handles documentation and dispatch but does not track the location or condition of a consignment outside of a carrier's purview. Clearly, these networks play complementary roles in a supply chain. The logistics network should be able to get the state and history of a container before dispatch from the food tracking network, as should the latter from the former after the carrier has delivered a consignment. End-to-end supply chain visibility and effectiveness relies on the interoperability of these two networks, or to be precise, their ability to share verifiably authentic data with each other {{Abebe19}} {{BVGC20}}. Further, such interoperation also enables the trade finance network to allow the creation of a letter of credit only after verifying the existence of a valid purchase order in the food tracking network. Figure 3 illustrates the links between these networks.
+The use case linking a trade finance network with a trade logistics network can be augmented by adding a food tracking network to the mix. Such a network, also built as an asset network on a DLT, connects producers, suppliers, manufactures, and retailers, who participate in food supply chains {{IFT}}. Purchase orders, like those negotiated between producers and retailers, and which are illustrated as negotiated between exporter and importers in Figure 2, are recorded in this network's ledger. For quality control, its business workflow will track at periodic intervals the state (e.g., temperature and humidity) of containers carrying, for example, produce from farm to source port and from destination port to warehouse. The trade logistics network handles documentation and dispatch but does not track the location or condition of a consignment outside of a carrier's purview. Clearly, these networks play complementary roles in a supply chain. The logistics network should be able to get the state and history of a container before dispatch from the food tracking network, as should the latter from the former after the carrier has delivered a consignment. End-to-end supply chain visibility and effectiveness relies on the interoperability of these two networks, or to be precise, their ability to share verifiably authentic data with each other {{Abebe19}} {{BVGC20}} using a future variation of SATP for data sharing. Further, such interoperation also enables the trade finance network to allow the creation of a letter of credit only after verifying the existence of a valid purchase order in the food tracking network. Figure 3 illustrates the links between these networks.
 
 ~~~
                   +-------------------------------+
@@ -562,7 +562,7 @@ The use case linking a trade finance network with a trade logistics network can 
 
 {: #trade-sc-management}
 
-To complete the picture, a payment network can be added to the mix. This payment network maintains currency accounts for clients in different countries and enables cross-border payments {{STN}}. After goods have been dispatched, and optionally after verification of the delivery and proper condition of a shipment, payment is due from an importer to an exporter. The trade finance network can record a payment obligation on its ledger but it will rely on the payment network to process and confirm the actual transfer of funds. The former shares data about the obligation to the latter, which shares data about a successful (or otherwise) payment in return, as illustrated in Figure 4.
+To complete the picture, a payment network can be added to the mix. This payment network maintains currency accounts for clients in different countries and enables cross-border payments {{STN}}. After goods have been dispatched, and optionally after verification of the delivery and proper condition of a shipment, payment is due from an importer to an exporter. The trade finance network can record a payment obligation on its ledger but it will rely on the payment network to process and confirm the actual transfer of funds. The former shares data about the obligation to the latter, which shares data about a successful (or otherwise) payment in return, both using a future variation of SATP for data sharing, as illustrated in Figure 4.
 
 ~~~
                   +-------------------------------+
@@ -588,7 +588,7 @@ To complete the picture, a payment network can be added to the mix. This payment
 ~~~
 {: #supply-chain-figure}
 
-Addendum: yet another network, one that manages regulatory compliance, can be added to the mix. (E.g., proof-of-concept systems have been built to bring banks and corporations on a single distributed ledger and smart contract platform to share KYC information in privacy-preserving ways {{BKYC}} {{SKYC}}.) Now issuances of letters of credit in the trade finance system will be dependent on valid KYC records being maintained as assets in the regulatory compliance system.
+Addendum: yet another network, one that manages regulatory compliance, can be added to the mix. (E.g., proof-of-concept systems have been built to bring banks and corporations on a single distributed ledger and smart contract platform to share KYC information in privacy-preserving ways {{BKYC}} {{SKYC}}.) Now issuances of letters of credit in the trade finance system will be dependent on valid KYC records being maintained as assets in the regulatory compliance system. KYC record attributes can be shared by the regulatory compliance network with other networks using a future variation of SATP for data sharing.
 
 # Currency and Finance
 
@@ -608,7 +608,7 @@ Different system architectures exist to manage CBDC for banks and end users, fro
 
 {: #finance-currency-transfers}
 
-The 2-tier "indirect CBDC" model illustrated in Figure 5 presents unique interoperability challenges that require protocols for asset transfers and which SATP is well-suited to handle. In the higher tier lie wholesale CBDC networks, bringing together central or reserve banks and various commercial banks. Following the DeFi logic, these networks are typically built on distributed ledger and smart contract technologies. Commercial banks hold reserve currency deposits with the reserve bank, which has the special power to mint currency and issue CBDC and also enforce regulatory compliance. In the lower tier lie retail CBDC networks for commercial banks and their customers, built on similar technologies, enabling seamless, efficient, and transparent payments using CBDCs. A retail CBDC network may involve a single commercial bank or multiple commercial banks, depending on the market caps of those banks and their purposes for joining such a network.
+The 2-tier "indirect CBDC" model illustrated in Figure 5 presents unique interoperability challenges that require protocols for asset transfers and which SATP is well-suited to handle. In the higher tier lie wholesale CBDC networks, bringing together central or reserve banks and various commercial banks. Following the DeFi logic, these networks are typically built on distributed ledger and smart contract technologies. Commercial banks hold reserve currency deposits with the reserve bank, which has the special power to mint currency and issue CBDC and also enforce regulatory compliance. In the lower tier lie retail CBDC networks for commercial banks and their customers, built on similar technologies, enabling seamless, efficient, and transparent payments using CBDCs. A retail CBDC network may involve a single commercial bank or multiple commercial banks, depending on the market caps of those banks and their purposes for joining such a network. It may optionally have central banks as participants for oversight and audit purposes.
 
 ~~~
                  +----------------------------------------+
@@ -666,13 +666,13 @@ Several governments, banks and financial communities have explored the use of a 
 
 However, even within a Multi-CBDC configuration, there must be a mechanism to interconnect each respective national (sovereign) bank network with the shared Multi-CBDC network. Gateways appear to be an attractive means to permit the transfer of a CBDC from one national network/ledger into the shared Multi-CBDC ledger, and vice versa.  One major requirement is the assurance that consistency is maintained between the CBDC counts on the national network with that on the Multi-CBDC network (i.e. no counterfeiting; no double-spend).
 
-With or without a Multi-CBDC ledger, the existence of different national networks managing different wholesale CBDC assets will necessitate inter-network transfers for cross-border payments and settlements {{BISCBP}} {{WBGCBP}} {{PUbin}}. Whether directly between two wholesale CBDC networks or between a wholesale CBDC network and the Multi-CBDC network, transfer of currency assets is a problem for which SATP appears to be the most suitable solution.
+With or without a Multi-CBDC ledger, the existence of different national networks managing different wholesale CBDC assets will necessitate inter-network transfers for cross-border payments and settlements {{BISCBP}} {{WBGCBP}} {{PUbin}}. Whether directly between two wholesale CBDC networks or between a wholesale CBDC network and the Multi-CBDC network, transfer of currency assets is a problem for which SATP appears to be a suitable solution.
 
 ## Delivery vs Payment (DvP) of Securities
 
 {: #finance-currency-dvp}
 
-In Decentralized Finance, or DeFi for short, investors and financial institutions will form networks to manage the creation and purchase of securities. As a simple example, consider a network to which the Treasury, which issues bonds, and commercial banks, which purchase and trade bonds, belong. Also consider a payment network of the kind seen in Section 3.3 (or a retail CBDC network of the kind seen in Section 4.1), which allows CBDC transfers between commercial banks' accounts. In the securities network, banks may wish to transfer bonds to each other but only in exchange for compensation. But such compensation can be made only on a payment network where the two maintain currency accounts (e.g., in CBDC). Therefore, the securities and payment networks must be able to interoperate in such a way that two banks can carry out a delivery-vs-payment transaction spanning these two independent networks. Such a transaction must be atomic, i.e., either both bond and CBDC tokens get transferred in their respective networks or neither gets transferred. Figure 6 illustrates this exchange.
+In Decentralized Finance, or DeFi for short, investors and financial institutions will form networks to manage the creation and purchase of securities. As a simple example, consider a network to which the Treasury, which issues bonds, and commercial banks, which purchase and trade bonds, belong. Also consider a payment network of the kind seen in Section 3.3 (or a retail CBDC network of the kind seen in Section 4.1), which allows CBDC transfers between commercial banks' accounts. In the securities network, banks may wish to transfer bonds to each other but only in exchange for compensation. But such compensation can be made only on a payment network where the two maintain currency accounts (e.g., in CBDC). Therefore, the securities and payment networks must be able to interoperate in such a way that two banks can carry out a delivery-vs-payment transaction spanning these two independent networks. Such a transaction must be atomic, i.e., either both bond and CBDC tokens get transferred in their respective networks or neither gets transferred. Figure 6 illustrates this exchange. Implementation of this atomic transaction will require a variation of the Secure Asset Transfer Protocol {{SATP}} for the asset exchange interoperability mode described in the SATP architecture specification {{SATA}}. An asset exchange protocol specification is left to future work, though it will be designed in accordance with the SATP architecture and use SATP gateways for message communication.
 
 ~~~
   +-------------------------------------------------------------------+
@@ -702,10 +702,10 @@ In Decentralized Finance, or DeFi for short, investors and financial institution
   |   |  Central  |                  |    Commercial Bank A's    |    |
   |   |    Bank   |                  |           Account         |    |
   |   +-----------+                  +---------------------------+    |
-  |                                                |                  |
+  |                                                ^                  |
   |                                                |  Transfer        |
   |                                                |  Currency        |
-  |                                                V                  |
+  |                                                |                  |
   |                                  +---------------------------+    |
   |                                  |    Commercial Bank B's    |    |
   |                                  |          Account          |    |
@@ -714,7 +714,7 @@ In Decentralized Finance, or DeFi for short, investors and financial institution
 ~~~
 {: #securities-dvp-figure}
 
-In a variation of this example, the two commercial banks may hold CBDC accounts in two different Payment Networks. In that case, fulfilment of the DvP would require transfer of CBDC from one network to another. An instance of SATP between gateways representing those two networks would handle that problem.
+In a variation of this example, the two commercial banks may hold CBDC accounts in two different Payment Networks. In that case, fulfilment of the DvP would require transfer of CBDC from one network to another. An asset transfer using SATP between gateways representing those two networks would handle that problem.
 
 ## Stock Options Contract Fulfilment
 
@@ -724,7 +724,7 @@ Stock options are financial instruments that allow holders to buy or sell stock 
 
 Figure 7 illustrates a simplified flow for the exercising of a "call" option, where a buyer acquires stock from a seller by paying it a strike price. First, the buyer informs its brokerage, which then notifies its exchange about the buyer's intent to exercise the option. The exchange in turn notifies the CO in the Stock Network. (All these notifications typically occur via a smart contract). Steps 1-2 illustrate these notifications. The CO then verifies the contract's validity and the buyer's right to exercise the option. If this is successful, the CO triggers a payment request to the buyer through a contract-to-contract communication from the Stock Network to the Payment Network (step 3). (Alternatively, the buyer may trigger a payment request in the Payment Network, which then requests the Stock Network for proof of the contract's validity from the CO before approving the payment.) The buyer then pays the strike price to the seller (step 4). The payment receipt is now sent to the Stock Network for the CO's verification (or alternatively, the buyer can request the CO to fetch and verify the receipt from the Payment Network) and fulfilment of the contract (step 5). The CO, via the exchange, requests the brokerage to transfer stock from the seller's to the buyer's account (steps 6-7).
 
-This cross-network transactions require SATP using gateways, either to communicate information of a contract's validity (step 3) or a payment receipt (step 5) with authenticity proof (i.e., data sharing), or by ensuring that strike price payment (step 4) and contract fulfilment (step 6-7) occur atomically as an exchange using a coordinated set of commitments {{HTLC21}}.
+This cross-network transactions require SATP using gateways in one of two possible ways. In one, information of a contract's validity (step 3) or a payment receipt (step 5) with authenticity proof can be communicated between networks using a future variation of SATP for data sharing. In the other, strike price payment (step 4) and contract fulfilment (step 6-7) can be orchestrated atomically across the networks using a future variation of SATP for asset exchange, perhaps coupled with a coordinated set of commitments in the respective networks {{HTLC21}}.
 
 ~~~
 +---------------------------------------------------------------------+
@@ -770,7 +770,7 @@ This cross-network transactions require SATP using gateways, either to communica
 
 {: #decentralized-commerce}
 
-In the emerging Web3 world, undergirded by blockchain and DLT, goods and services are increasingly available on decentralized networks, either as purely digital objects or proxies of physical objects. The networks typically manage these assets in the form of non-fungible tokens (NFTs) {{NFT}} using smart contracts and decentralized applications (DApps for short). DeFi in a Web3 ecosystem can create thriving online marketplaces where goods and services can be bought and sold across network boundaries if those networks are interoperable (i.e., assets and data can be moved or managed seamlessly across networks). SATP is a necessary requirement to enable and secure such a decentralized form of commerce.
+In the emerging Web3 world, undergirded by blockchain and DLT, goods and services are increasingly available on decentralized networks, either as purely digital objects or proxies of physical objects. The networks typically manage these assets in the form of non-fungible tokens (NFTs) {{NFT}} using smart contracts and decentralized applications (DApps for short). DeFi in a Web3 ecosystem can create thriving online marketplaces where goods and services can be bought and sold across network boundaries if those networks are interoperable (i.e., assets and data can be moved or managed seamlessly across networks). SATP and its future variations for asset exchange and data sharing can enable and secure such a decentralized form of commerce.
 
 ## Transferal of Digital Art and Payments across National Borders
 
@@ -778,19 +778,19 @@ In the emerging Web3 world, undergirded by blockchain and DLT, goods and service
 
 There is currently growing interest within many artist communities of developing and selling digital-only artwork, in which the artwork consists of a file in a well-known (e.g., JPEG {{RFC2435}}, MPEG {{RFC2250}}) format that is created by an artist. The artists seek to sell copies of the digital-only artwork on the global marketplace, allowing anyone in the world to purchase a copy and consume (e.g., display offline) the artwork at the buyer's discretion. Currently, the most popular technological vehicle to achieve this goal is through the tokenization of the copies of the artwork coupled with digital encryption/signature technologies to transfer control (and thereby legal ownership) of the digital-only artwork to the buyer.
 
-Although there are a number of technical and legal challenges (e.g., copyright enforcement) to completing such a sale, one key issue pertains to the sale and payment for digital-only artwork across national borders. Many nations enforce taxation upon the sale of any asset, including that of artwork generally both domestically and internationally. Thus, when the control/ownership of a tokenized digital-only artwork is transferred to a new owner in a foreign nation and payment is received, taxation must be obtained at the point-of-sale (which could be an online platform) and proof of delivery must be traceable to ensure that no taxation-avoidance occurs. A secure asset transfer protocol between systems that can be built on distributed or shared ledgers via gateways with designated legal authority is necessary to enforce governmental regulations and provide accountability.
+Although there are a number of technical and legal challenges (e.g., copyright enforcement) to completing such a sale, one key issue pertains to the sale and payment for digital-only artwork across national borders. Many nations enforce taxation upon the sale of any asset, including that of artwork generally both domestically and internationally. Thus, when the control/ownership of a tokenized digital-only artwork is transferred to a new owner in a foreign nation and payment is received, taxation must be obtained at the point-of-sale (which could be an online platform) and proof of delivery must be traceable to ensure that no taxation-avoidance occurs. Tokenized assets, representing digital artwork or digital currency, can be maintained in networks with distributed or shared ledgers. If such networks can be represented by gateways with legally designated authority, a future variation of SATP for asset exchange can enable the enforcement of governmental regulations and ensure accountability.
 
 ## Payment for Streaming Services
 
 {: #decentralized-commerce-streaming}
 
-Several services exist to stream content over the World Wide Web {{W3C}} to users' (or customers') nodes {{Netflix}} {{RFC6683}}. Such services can tap into the cryptocurrency and DeFi user markets by offering content on distributed ledger networks using smart contracts. Instead of monthly subscriptions, they can offer pay-as-you-go streaming of arbitrarily low amounts to large numbers of users on such networks. Content transfer can be backed by NFTs, which users can redeem on any video or audio playback application. Because here already exist several payment networks for unregulated (e.g., Bitcoin {{Bitcoin}}) and regulated (e.g., CBDC) currencies, the content networks are likely to remain independent and not involve any monetary transactions on their own ledgers, as that would create safety and regulatory issues. Content transfer in a content network can be backed by a corresponding payment in a payment network if there is a facility to transfer payment receipts from the latter to the former. This can be fulfilled through the data sharing mode of SATP, whereby knowledge of payment along with authenticity proof can be communicated across networks. Alternatively, an atomic swap of the content and the payment can occur across both networks using the asset exchange mode of SATP.
+Several services exist to stream content over the World Wide Web {{W3C}} to users' (or customers') nodes {{Netflix}} {{RFC6683}}. Such services can tap into the cryptocurrency and DeFi user markets by offering content on distributed ledger networks using smart contracts. Instead of monthly subscriptions, they can offer pay-as-you-go streaming of arbitrarily low amounts to large numbers of users on such networks. Content transfer can be backed by NFTs, which users can redeem on any video or audio playback application. Because here already exist several payment networks for unregulated (e.g., Bitcoin {{Bitcoin}}) and regulated (e.g., CBDC) currencies, the content networks are likely to remain independent and not involve any monetary transactions on their own ledgers, as that would create safety and regulatory issues. Content transfer in a content network can be backed by a corresponding payment in a payment network if there is a facility to transfer payment receipts from the latter to the former. This can be fulfilled through a future variant of SATP for data sharing, whereby knowledge of payment along with authenticity proof can be communicated across networks. Alternatively, an atomic swap of the content and the payment can occur across both networks using a future variant of SATP for asset exchange.
 
-In a related example, if users wish to obtain content that is not available currently with the streaming service provider, that provider may seek and purchase that content from another distributer that is offering it on a different content network. The copyright to that content can be backed by NFTs and the secure transfer of those NFTs from one network to another will require SATP.
+In a related example, if users wish to obtain content that is not available currently with the streaming service provider, that provider may seek and purchase that content from another distributer that is offering it on a different content network. The copyright to that content can be backed by NFTs and the secure transfer of those NFTs from one network to another can be fulfilled using SATP.
 
-Though these examples show what is possible, ongoing initiatives in Europe and China are aimed at facilitating data and asset transfers. Since 2022, China has issued a series of policies and guidelines to promote the development of a nationwide data market that supports data elements' assetization, capitalization, and circulation {{CNMeas}}. A multi-layered national data infrastructure is slated be built by the end of 2029 to support transaction, transmission, and utilization, of data; telecom operators like China Mobile and China Unicom are building large- scale networks to enable data transmission {{CNDatInf}}. Design and implementation of this infrastructure will be guided by the newly established National Data Standardization Technical Committee (TC609), which will coordinate with existing data circulation standards organizations like ISO/IEC JTC 1/SC 32 and ISO/IEC JTC 1/SC 42, and reuse existing standards.
+While these examples show what is possible in the future, ongoing initiatives in Europe and China are aimed at facilitating data and asset transfers in the present. Since 2022, China has issued a series of policies and guidelines to promote the development of a nationwide data market that supports data elements' assetization, capitalization, and circulation {{CNMeas}}. A multi-layered national data infrastructure is slated be built by the end of 2029 to support transaction, transmission, and utilization, of data; major telecom operators are building large-scale networks to enable data transmission {{CNDatInf}}. Design and implementation of this infrastructure will be guided by the newly established National Data Standardization Technical Committee (TC609), which will coordinate with existing data circulation standards organizations like ISO/IEC JTC 1/SC 32 and ISO/IEC JTC 1/SC 42, and reuse existing standards.
 
-In Europe, several projects like Gaia-X {{GaiaX}} and Catena-X {{CatenaX}} aim to create secure, decentralized, and interoperable data infrastructures. Catena-X specifically targets data exchanges in automotive industry operations while Gaia-X is a more generic, EU-wide data infrastructure. The International Data Spaces Association (IDSA) produces several ISO standards like ISO/IEC AWI 20151 and ISO/IEC 23751:2022 for exchanges across data spaces {{IDSA}}. The IDSA also partners with the Eclipse Foundation to implement open-source solutions {{EclDS}} and jointly develop the Dataspace Protocol (DSP), using which data usage policies, usage contracts, and schemas can be negotiated (in the so-called "control plane") between two data-exchange gateway peers {{DSP}}. The actual post-negotiation data transfer (in the so-called "data plane") is out of scope of DSP, and here SATP can fill the gap.
+In Europe, several projects like Gaia-X {{GaiaX}} and Catena-X {{CatenaX}} aim to create secure, decentralized, and interoperable data infrastructures. Catena-X specifically targets data exchanges in automotive industry operations while Gaia-X is a more generic, EU-wide data infrastructure. The International Data Spaces Association (IDSA) produces several ISO standards like ISO/IEC AWI 20151 and ISO/IEC 23751:2022 for exchanges across data spaces {{IDSA}}. The IDSA also partners with the Eclipse Foundation to implement open-source solutions {{EclDS}} and jointly develop the Dataspace Protocol (DSP), using which data usage policies, usage contracts, and schemas can be negotiated (in the so-called "control plane") between two data-exchange gateway peers {{DSP}}. The actual post-negotiation data transfer (in the so-called "data plane") is out of scope of DSP, and here a future variant of SATP for data sharing can fill the gap.
 
 # Trustworthy DNS Resource Record Migrations using an Augmented EPP
 
@@ -804,15 +804,17 @@ Though EPP facilitates these resource updates and transfers, and reputed registr
 
 In such a scheme, domains (or domain names) can be monetized as NFTs or digital assets, e.g., in the form of ERC-721 {{ERC721}} tokens, a popular NFT standard in the Ethereum ecosystem {{Ethereum}}. The creation of a domain is represented by minting of an NFT and the deletion of a domain by the burning of the NFT using smart contracts whose transactions are tracked on a distributed ledger maintained by a network of entities. Registrants Alice and Bob also participate in the smart contracts and hold wallet identities, allowing them to trade assets by submitting transactions to the ledger. Registrants, registrars, and registries can engage in commercial transactions using contracts governing tokenized (and monetized) domains for the purposes of issuing and transferring domains (among users and registrars). This setup provides more safety when registrars are not reputed, and also allows new registrar services to emerge and build reputations. It also enables users like Alice and Bob to transfer domains to each other safely and seamlessly.
 
-SATP is crucial to enabling this scheme where registrars belong to, and issue, NFT-backed domains in different ledgers maintained by different networks. Ensuring that tokens are securely and atomically transferred between the ledgers will be a necessary prerequisite for an EPP resource record update operation. Further, non-compliance, or non-fulfilment of EPP, by either registrar, can be easily detected by examining the SATP logs from the respective networks' gateways, thereby safeguarding the process. In future, reputed registrars may require their counterparties to comply with SATP-based transfers across ledgers as a prerequisite to engaging in a domain transfer with them.
+SATP can play a crucial role in securely enabling this scheme where registrars belong to, and issue, NFT-backed domains in different ledgers maintained by different networks. In this scenario, an EPP domain-transfer operation could require a token transfer between ledgers as a prerequisite for fulfilment. Domain owners will possess, and domain registrars will be augmented with, SATP client capabilities. After obtaining its domain transfer authorization code, a domain owner could initiate an SATP transfer of an NFT representing the domain by calling the sending network's gateway with the appropriate transfer context. The receiving registrar sends a `<transfer op="request">` message to the registry at some point in the EPP, resulting in the registry eventually sending an EPP Response 1301 containing a `<domain:trnData>` to the sending registrar. The sending registrar, after acknowledging the 1301, waits (or polls) for confirmation of the asset transfer from the gateway before sending a `<transfer op="approve">` message to the registry. The timeout value used by the registry for auto-approval of the domain transfer will need to be adjusted to account for the latency of a SATP asset transfer. As a secondary level of security, the respective networks' gateways' SATP logs can be examined in case of non-compliance by the registrars, especially the sender. We note that these protocol steps are suggestive, and a complete specification of EPP-SATP integration, which could take a different shape, is beyond the scope of this document. A complete specification is not possible at this time also because the client-to-gateway interface (labelled as API1 in the SATP-Core specification {{SATP}}), which domain owners and sending registrars need, is unspecified and left to future work.
 
-This scenario additionally illustrates an example of what typically occurs in Stage 0 of a SATP instance {{SATP}}, which is where negotiation and agreement-building occurs between gateways. EPP instances among registrars and registries will occur in this stage, both prior to the start of an SATP instance and after its conclusion. EPP will aid in the generation of transaction contexts, which gateways need to transfer an asset (in this case, a tokenized domain) using SATP. Many other applications of SATP for asset transfers may similarly augment or bolster pre-existing business workflows, which (like EPP here) will produce transactions contexts for SATP instances.
+A different form of EPP-SATP integration may require EPP messages to be exchanged before the Stage 0 of a SATP instance {{SATP}}, and these messages will then be used to generate transaction contexts that gateways need to transfer assets (in this case, tokenized domains) usingf SATP. Many other applications of SATP for asset transfers may similarly augment or bolster pre-existing business workflows, which (like EPP here) will produce transactions contexts for SATP instances. In the domain registration context, the additional assurance promised by SATP may prompt reputed registrars in future to require their counterparties to comply with SATP-based transfers across ledgers as a prerequisite to engaging in domain transfers with them.
 
 # Interoperation Protocol Considerations
 
 {: #interop-protocol-considerations}
 
-The use cases provided as examples serve to illustrate instances of general phenomena that the Secure Asset Transfer Protocol {{SATP}}, with a limited number of variations, is designed to handle. The data sharing examples in Section 3 can be extrapolated to any kinds of data that need to be shared between networks running arbitrary workflows. The asset transfer example in Section 4.1 and the asset exchange example in Section 4.3 similarly can be extrapolated to any kinds of digital assets lying within any kind of network. Considerations for the interoperability protocol, or SATP, can therefore be limited to standard distributed systems issues like integrity, fault tolerance, and liveness, while completely disregarding the nature of the assets, networks, and workflows, which can all remain opaque to the protocol.
+The use cases provided as examples serve to illustrate instances of general phenomena that the Secure Asset Transfer Protocol {{SATP}}, with a limited number of future variations within the ambit of the SATP architecture, is designed to handle. The data sharing examples in Section 3 can be extrapolated to any kinds of data that need to be shared between networks running arbitrary workflows. The asset transfer example in Section 4.1 and the asset exchange example in Section 4.3 similarly can be extrapolated to any kinds of digital assets lying within any kind of network. Considerations for the interoperability protocol, or SATP, can therefore be limited to standard distributed systems issues like integrity, fault tolerance, and liveness, while completely disregarding the nature of the assets, networks, and workflows, which can all remain opaque to the protocol.
+
+Every use case in this document contains a specification or suggestion of how it can be implemented using the SAT Architecture {{SATA}} and, in some instances, the SAT Protocol {{SATP}}. The trust model for these implementations is described in the Architecture specification {{SATA}}, specifically the "Network data" and "Gateways are trusted" assumptions in the "Assumptions Regarding Gateway Operators" section. These trust assumptions can be relaxed in certain settings, such as when two private, access-controlled, networks need to share confidential asset-related data with each other via gateways. In such scenarios, both the authenticity of the shared data and its protection from exfiltration to third parties (i.e., outside the two participating networks) are core requirements. Therefore, the gateways, with opportunities to launch man-in-the-middle attacks, may not be trusted for integrity or for confidenitality, which must be safeguarded end-to-end between the respective networks.
 
 # Security Considerations
 
