@@ -5,10 +5,10 @@
 Secure Asset Transfer Protocol                            V. Ramakrishna
 Internet-Draft                                              IBM Research
 Intended status: Informational                               T. Hardjono
-Expires: 6 March 2027                                                MIT
+Expires: 6 June 2027                                                 MIT
                                                                   C. Liu
                                                                   Huawei
-                                                        2 September 2026
+                                                         3 December 2026
 
 
                  Secure Asset Transfer (SAT) Use Cases
@@ -52,7 +52,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 March 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -227,42 +227,47 @@ Table of Contents
    produce a valid letter of credit from the trade finance network
    before permitting a consignment record creation.  Both these cross-
    network data sharing [Abebe19] [HLC] instances are illustrated in
-   Figure 2.
+   Figure 2.  Implementation of these scenarios will require a variation
+   of the Secure Asset Transfer Protocol [SATP] for the data sharing
+   interoperability mode described in the SATP architecture
+   specification [SATA].  A data sharing protocol specification is left
+   to future work, though it will be designed in accordance with the
+   SATP architecture and use SATP gateways for message communication.
 
-            +----------+    1 Agree on      +----------+
-            | Exporter |<------------------>| Importer |
-            +----------+   Purchase Order   +----------+
+             +----------+    1 Agree on      +----------+
+             | Exporter |<------------------>| Importer |
+             +----------+   Purchase Order   +----------+
 
-   +------------+
-   | Exporter's |  +----------+             +---------------------+
-   |    Bank    |  | Exporter |             |       Exporter      |
-   +------------+  +----------+             +---------------------+
-         | |                                   | |              |
-    4    | |   12                       5      | |      7       |   9
- Approve | | Request                  Book     | |   Create     | Accept
-   L/C   | |   L/C                 Consignment | | Consignment  |  B/L
-         | |                                   | |              |
-         | |             ___________________   | |              |
-         | |            |                   |  | |              |
-         | |            |    11 Share B/L   |  | |              |
-         V V            V                   |  V V              V
- +-------------------------------+    +-------------------------------+
- |     Trade Finance Network     |    |    Trade Logistics Network    |
- +-------------------------------+    +-------------------------------+
-         ^              ^    |               ^      ^     ^
-         |              |    |  6 Share L/C  |      |     |
-         |              |    |_______________|      |     |
-         |              |                           |     |
-    3    |              |    2               10     |     |    8
- Propose |              | Request        Dispatch   |     | Upload
-   L/C   |              |   L/C         Consignment |     |   B/L
-         |              |                           |     |
-   +------------+  +----------+                 +-------------+
-   | Importer's |  | Importer |                 |   Carrier   |
-   |    Bank    |  +----------+                 +-------------+
-   +------------+
+    +------------+
+    | Exporter's |        +------------------------------------------+
+    |    Bank    |        |                 Exporter                 |
+    +------------+        +------------------------------------------+
+          | |                                 | |              |
+     4    | |    12                    5      | |      7       |   9
+  Approve | | Request                Book     | |   Create     | Accept
+    L/C   | | Payment             Consignment | | Consignment  |  B/L
+          | |                                 | |              |
+          | |            __________________   | |              |
+          | |           |                  |  | |              |
+          | |           |   11 Share B/L   |  | |              |
+          V V           V                  |  V V              V
+  +-------------------------------+    +-------------------------------+
+  |     Trade Finance Network     |    |    Trade Logistics Network    |
+  +-------------------------------+    +-------------------------------+
+          ^              ^    |               ^      ^     ^
+          |              |    |  6 Share L/C  |      |     |
+          |              |    |_______________|      |     |
+          |              |                           |     |
+     3    |              |    2               10     |     |    8
+  Propose |              | Request        Dispatch   |     | Upload
+    L/C   |              |   L/C         Consignment |     |   B/L
+          |              |                           |     |
+    +------------+  +----------+                 +-------------+
+    | Importer's |  | Importer |                 |   Carrier   |
+    |    Bank    |  +----------+                 +-------------+
+    +------------+
 
-                                Figure 2
+                                 Figure 2
 
    Asset transfers among trade networks: In the preceding example,
    letters of credit and bills of lading represent portions of state of
@@ -275,7 +280,8 @@ Table of Contents
    Figure 2 may well be embodied by the transfer rather than the sharing
    of state of a bill so that it ceases to remain on the Trade Logistics
    Network ledger and instead belongs to the Seller's Bank on the Trade
-   Finance Network's ledger.
+   Finance Network's ledger.  This can be implemented using the SATP
+   core protocol [SATP].
 
    A letter of credit may also assume the properties of a digital asset
    in certain situations.  Consider the case of an importer who wishes
@@ -286,7 +292,8 @@ Table of Contents
    importer needs to be able to move its letter of credit state to the
    other network and resume the trade workflow after migration.  This
    requires the ability to transfer the letter in the form of a digital
-   asset from one trade finance network to another.
+   asset from one trade finance network to another, which can be
+   fulfilled using SATP.
 
 3.2.  Tracking Food Shipments
 
@@ -311,11 +318,11 @@ Table of Contents
    supply chain visibility and effectiveness relies on the
    interoperability of these two networks, or to be precise, their
    ability to share verifiably authentic data with each other [Abebe19]
-   [BVGC20].  Further, such interoperation also enables the trade
-   finance network to allow the creation of a letter of credit only
-   after verifying the existence of a valid purchase order in the food
-   tracking network.  Figure 3 illustrates the links between these
-   networks.
+   [BVGC20] using a future variation of SATP for data sharing.  Further,
+   such interoperation also enables the trade finance network to allow
+   the creation of a letter of credit only after verifying the existence
+   of a valid purchase order in the food tracking network.  Figure 3
+   illustrates the links between these networks.
 
                    +-------------------------------+
                ____|     Food Tracking Network     |__________
@@ -345,8 +352,9 @@ Table of Contents
    payment obligation on its ledger but it will rely on the payment
    network to process and confirm the actual transfer of funds.  The
    former shares data about the obligation to the latter, which shares
-   data about a successful (or otherwise) payment in return, as
-   illustrated in Figure 4.
+   data about a successful (or otherwise) payment in return, both using
+   a future variation of SATP for data sharing, as illustrated in
+   Figure 4.
 
                    +-------------------------------+
                ____|     Food Tracking Network     |__________
@@ -378,7 +386,9 @@ Table of Contents
    information in privacy-preserving ways [BKYC] [SKYC].)  Now issuances
    of letters of credit in the trade finance system will be dependent on
    valid KYC records being maintained as assets in the regulatory
-   compliance system.
+   compliance system.  KYC record attributes can be shared by the
+   regulatory compliance network with other networks using a future
+   variation of SATP for data sharing.
 
 4.  Currency and Finance
 
@@ -458,7 +468,8 @@ Table of Contents
    efficient, and transparent payments using CBDCs.  A retail CBDC
    network may involve a single commercial bank or multiple commercial
    banks, depending on the market caps of those banks and their purposes
-   for joining such a network.
+   for joining such a network.  It may optionally have central banks as
+   participants for oversight and audit purposes.
 
                   +----------------------------------------+
                   |                                        |
@@ -554,7 +565,7 @@ Table of Contents
    settlements [BISCBP] [WBGCBP] [PUbin].  Whether directly between two
    wholesale CBDC networks or between a wholesale CBDC network and the
    Multi-CBDC network, transfer of currency assets is a problem for
-   which SATP appears to be the most suitable solution.
+   which SATP appears to be a suitable solution.
 
 4.3.  Delivery vs Payment (DvP) of Securities
 
@@ -574,7 +585,13 @@ Table of Contents
    spanning these two independent networks.  Such a transaction must be
    atomic, i.e., either both bond and CBDC tokens get transferred in
    their respective networks or neither gets transferred.  Figure 6
-   illustrates this exchange.
+   illustrates this exchange.  Implementation of this atomic transaction
+   will require a variation of the Secure Asset Transfer Protocol [SATP]
+   for the asset exchange interoperability mode described in the SATP
+   architecture specification [SATA].  An asset exchange protocol
+   specification is left to future work, though it will be designed in
+   accordance with the SATP architecture and use SATP gateways for
+   message communication.
 
    +-------------------------------------------------------------------+
    |                           Bond Network                            |
@@ -603,10 +620,10 @@ Table of Contents
    |   |  Central  |                  |    Commercial Bank A's    |    |
    |   |    Bank   |                  |           Account         |    |
    |   +-----------+                  +---------------------------+    |
-   |                                                |                  |
+   |                                                ^                  |
    |                                                |  Transfer        |
    |                                                |  Currency        |
-   |                                                V                  |
+   |                                                |                  |
    |                                  +---------------------------+    |
    |                                  |    Commercial Bank B's    |    |
    |                                  |          Account          |    |
@@ -618,8 +635,8 @@ Table of Contents
    In a variation of this example, the two commercial banks may hold
    CBDC accounts in two different Payment Networks.  In that case,
    fulfilment of the DvP would require transfer of CBDC from one network
-   to another.  An instance of SATP between gateways representing those
-   two networks would handle that problem.
+   to another.  An asset transfer using SATP between gateways
+   representing those two networks would handle that problem.
 
 4.4.  Stock Options Contract Fulfilment
 
@@ -662,12 +679,15 @@ Table of Contents
    exchange, requests the brokerage to transfer stock from the seller's
    to the buyer's account (steps 6-7).
 
-   This cross-network transactions require SATP using gateways, either
-   to communicate information of a contract's validity (step 3) or a
-   payment receipt (step 5) with authenticity proof (i.e., data
-   sharing), or by ensuring that strike price payment (step 4) and
-   contract fulfilment (step 6-7) occur atomically as an exchange using
-   a coordinated set of commitments [HTLC21].
+   This cross-network transactions require SATP using gateways in one of
+   two possible ways.  In one, information of a contract's validity
+   (step 3) or a payment receipt (step 5) with authenticity proof can be
+   communicated between networks using a future variation of SATP for
+   data sharing.  In the other, strike price payment (step 4) and
+   contract fulfilment (step 6-7) can be orchestrated atomically across
+   the networks using a future variation of SATP for asset exchange,
+   perhaps coupled with a coordinated set of commitments in the
+   respective networks [HTLC21].
 
  +---------------------------------------------------------------------+
  | Stock Network                                                       |
@@ -719,8 +739,9 @@ Table of Contents
    thriving online marketplaces where goods and services can be bought
    and sold across network boundaries if those networks are
    interoperable (i.e., assets and data can be moved or managed
-   seamlessly across networks).  SATP is a necessary requirement to
-   enable and secure such a decentralized form of commerce.
+   seamlessly across networks).  SATP and its future variations for
+   asset exchange and data sharing can enable and secure such a
+   decentralized form of commerce.
 
 5.1.  Transferal of Digital Art and Payments across National Borders
 
@@ -746,10 +767,12 @@ Table of Contents
    nation and payment is received, taxation must be obtained at the
    point-of-sale (which could be an online platform) and proof of
    delivery must be traceable to ensure that no taxation-avoidance
-   occurs.  A secure asset transfer protocol between systems that can be
-   built on distributed or shared ledgers via gateways with designated
-   legal authority is necessary to enforce governmental regulations and
-   provide accountability.
+   occurs.  Tokenized assets, representing digital artwork or digital
+   currency, can be maintained in networks with distributed or shared
+   ledgers.  If such networks can be represented by gateways with
+   legally designated authority, a future variation of SATP for asset
+   exchange can enable the enforcement of governmental regulations and
+   ensure accountability.
 
 5.2.  Payment for Streaming Services
 
@@ -768,33 +791,34 @@ Table of Contents
    safety and regulatory issues.  Content transfer in a content network
    can be backed by a corresponding payment in a payment network if
    there is a facility to transfer payment receipts from the latter to
-   the former.  This can be fulfilled through the data sharing mode of
-   SATP, whereby knowledge of payment along with authenticity proof can
-   be communicated across networks.  Alternatively, an atomic swap of
-   the content and the payment can occur across both networks using the
-   asset exchange mode of SATP.
+   the former.  This can be fulfilled through a future variant of SATP
+   for data sharing, whereby knowledge of payment along with
+   authenticity proof can be communicated across networks.
+   Alternatively, an atomic swap of the content and the payment can
+   occur across both networks using a future variant of SATP for asset
+   exchange.
 
    In a related example, if users wish to obtain content that is not
    available currently with the streaming service provider, that
    provider may seek and purchase that content from another distributer
    that is offering it on a different content network.  The copyright to
    that content can be backed by NFTs and the secure transfer of those
-   NFTs from one network to another will require SATP.
+   NFTs from one network to another can be fulfilled using SATP.
 
-   Though these examples show what is possible, ongoing initiatives in
-   Europe and China are aimed at facilitating data and asset transfers.
-   Since 2022, China has issued a series of policies and guidelines to
-   promote the development of a nationwide data market that supports
-   data elements' assetization, capitalization, and circulation
-   [CNMeas].  A multi-layered national data infrastructure is slated be
-   built by the end of 2029 to support transaction, transmission, and
-   utilization, of data; telecom operators like China Mobile and China
-   Unicom are building large- scale networks to enable data transmission
-   [CNDatInf].  Design and implementation of this infrastructure will be
-   guided by the newly established National Data Standardization
-   Technical Committee (TC609), which will coordinate with existing data
-   circulation standards organizations like ISO/IEC JTC 1/SC 32 and ISO/
-   IEC JTC 1/SC 42, and reuse existing standards.
+   While these examples show what is possible in the future, ongoing
+   initiatives in Europe and China are aimed at facilitating data and
+   asset transfers in the present.  Since 2022, China has issued a
+   series of policies and guidelines to promote the development of a
+   nationwide data market that supports data elements' assetization,
+   capitalization, and circulation [CNMeas].  A multi-layered national
+   data infrastructure is slated be built by the end of 2029 to support
+   transaction, transmission, and utilization, of data; major telecom
+   operators are building large-scale networks to enable data
+   transmission [CNDatInf].  Design and implementation of this
+   infrastructure will be guided by the newly established National Data
+   Standardization Technical Committee (TC609), which will coordinate
+   with existing data circulation standards organizations like ISO/IEC
+   JTC 1/SC 32 and ISO/IEC JTC 1/SC 42, and reuse existing standards.
 
    In Europe, several projects like Gaia-X [GaiaX] and Catena-X
    [CatenaX] aim to create secure, decentralized, and interoperable data
@@ -809,7 +833,7 @@ Table of Contents
    negotiated (in the so-called "control plane") between two data-
    exchange gateway peers [DSP].  The actual post-negotiation data
    transfer (in the so-called "data plane") is out of scope of DSP, and
-   here SATP can fill the gap.
+   here a future variant of SATP for data sharing can fill the gap.
 
 6.  Trustworthy DNS Resource Record Migrations using an Augmented EPP
 
@@ -868,45 +892,79 @@ Table of Contents
    reputations.  It also enables users like Alice and Bob to transfer
    domains to each other safely and seamlessly.
 
-   SATP is crucial to enabling this scheme where registrars belong to,
-   and issue, NFT-backed domains in different ledgers maintained by
-   different networks.  Ensuring that tokens are securely and atomically
-   transferred between the ledgers will be a necessary prerequisite for
-   an EPP resource record update operation.  Further, non-compliance, or
-   non-fulfilment of EPP, by either registrar, can be easily detected by
-   examining the SATP logs from the respective networks' gateways,
-   thereby safeguarding the process.  In future, reputed registrars may
-   require their counterparties to comply with SATP-based transfers
-   across ledgers as a prerequisite to engaging in a domain transfer
-   with them.
+   SATP can play a crucial role in securely enabling this scheme where
+   registrars belong to, and issue, NFT-backed domains in different
+   ledgers maintained by different networks.  In this scenario, an EPP
+   domain-transfer operation could require a token transfer between
+   ledgers as a prerequisite for fulfilment.  Domain owners will
+   possess, and domain registrars will be augmented with, SATP client
+   capabilities.  After obtaining its domain transfer authorization
+   code, a domain owner could initiate an SATP transfer of an NFT
+   representing the domain by calling the sending network's gateway with
+   the appropriate transfer context.  The receiving registrar sends a
+   <transfer op="request"> message to the registry at some point in the
+   EPP, resulting in the registry eventually sending an EPP Response
+   1301 containing a <domain:trnData> to the sending registrar.  The
+   sending registrar, after acknowledging the 1301, waits (or polls) for
+   confirmation of the asset transfer from the gateway before sending a
+   <transfer op="approve"> message to the registry.  The timeout value
+   used by the registry for auto-approval of the domain transfer will
+   need to be adjusted to account for the latency of a SATP asset
+   transfer.  As a secondary level of security, the respective networks'
+   gateways' SATP logs can be examined in case of non-compliance by the
+   registrars, especially the sender.  We note that these protocol steps
+   are suggestive, and a complete specification of EPP-SATP integration,
+   which could take a different shape, is beyond the scope of this
+   document.  A complete specification is not possible at this time also
+   because the client-to-gateway interface (labelled as API1 in the
+   SATP-Core specification [SATP]), which domain owners and sending
+   registrars need, is unspecified and left to future work.
 
-   This scenario additionally illustrates an example of what typically
-   occurs in Stage 0 of a SATP instance [SATP], which is where
-   negotiation and agreement-building occurs between gateways.  EPP
-   instances among registrars and registries will occur in this stage,
-   both prior to the start of an SATP instance and after its conclusion.
-   EPP will aid in the generation of transaction contexts, which
-   gateways need to transfer an asset (in this case, a tokenized domain)
-   using SATP.  Many other applications of SATP for asset transfers may
+   A different form of EPP-SATP integration may require EPP messages to
+   be exchanged before the Stage 0 of a SATP instance [SATP], and these
+   messages will then be used to generate transaction contexts that
+   gateways need to transfer assets (in this case, tokenized domains)
+   usingf SATP.  Many other applications of SATP for asset transfers may
    similarly augment or bolster pre-existing business workflows, which
    (like EPP here) will produce transactions contexts for SATP
-   instances.
+   instances.  In the domain registration context, the additional
+   assurance promised by SATP may prompt reputed registrars in future to
+   require their counterparties to comply with SATP-based transfers
+   across ledgers as a prerequisite to engaging in domain transfers with
+   them.
 
 7.  Interoperation Protocol Considerations
 
    The use cases provided as examples serve to illustrate instances of
    general phenomena that the Secure Asset Transfer Protocol [SATP],
-   with a limited number of variations, is designed to handle.  The data
-   sharing examples in Section 3 can be extrapolated to any kinds of
-   data that need to be shared between networks running arbitrary
-   workflows.  The asset transfer example in Section 4.1 and the asset
-   exchange example in Section 4.3 similarly can be extrapolated to any
-   kinds of digital assets lying within any kind of network.
-   Considerations for the interoperability protocol, or SATP, can
-   therefore be limited to standard distributed systems issues like
-   integrity, fault tolerance, and liveness, while completely
-   disregarding the nature of the assets, networks, and workflows, which
-   can all remain opaque to the protocol.
+   with a limited number of future variations within the ambit of the
+   SATP architecture, is designed to handle.  The data sharing examples
+   in Section 3 can be extrapolated to any kinds of data that need to be
+   shared between networks running arbitrary workflows.  The asset
+   transfer example in Section 4.1 and the asset exchange example in
+   Section 4.3 similarly can be extrapolated to any kinds of digital
+   assets lying within any kind of network.  Considerations for the
+   interoperability protocol, or SATP, can therefore be limited to
+   standard distributed systems issues like integrity, fault tolerance,
+   and liveness, while completely disregarding the nature of the assets,
+   networks, and workflows, which can all remain opaque to the protocol.
+
+   Every use case in this document contains a specification or
+   suggestion of how it can be implemented using the SAT Architecture
+   [SATA] and, in some instances, the SAT Protocol [SATP].  The trust
+   model for these implementations is described in the Architecture
+   specification [SATA], specifically the "Network data" and "Gateways
+   are trusted" assumptions in the "Assumptions Regarding Gateway
+   Operators" section.  These trust assumptions can be relaxed in
+   certain settings, such as when two private, access-controlled,
+   networks need to share confidential asset-related data with each
+   other via gateways.  In such scenarios, both the authenticity of the
+   shared data and its protection from exfiltration to third parties
+   (i.e., outside the two participating networks) are core requirements.
+   Therefore, the gateways, with opportunities to launch man-in-the-
+   middle attacks, may not be trusted for integrity or for
+   confidenitality, which must be safeguarded end-to-end between the
+   respective networks.
 
 8.  Security Considerations
 
@@ -958,9 +1016,15 @@ Table of Contents
               STD 69, RFC 5730, DOI 10.17487/RFC5730, August 2009,
               <https://www.rfc-editor.org/rfc/rfc5730>.
 
+   [SATA]     Hardjono, T., Hargreaves, M., Smith, N., and V.
+              Ramakrishna, "Secure Asset Transfer (SAT) Interoperability
+              Architecture, IETF, draft-ietf-satp-architecture-10",
+              October 2026, <https://datatracker.ietf.org/doc/draft-
+              ietf-satp-architecture/>.
+
    [SATP]     Hargreaves, M., Hardjono, T., Belchior, R., Ramakrishna,
               V., and A. Chiriac, "Secure Asset Transfer Protocol (SATP)
-              Core, IETF, draft-ietf-satp-core-16", July 2026,
+              Core, IETF, draft-ietf-satp-core-17", October 2026,
               <https://datatracker.ietf.org/doc/draft-ietf-satp-core/>.
 
 11.2.  Informative References
@@ -1154,12 +1218,6 @@ Table of Contents
               Layer Hybrid Forward Error Correction (FEC) Protection",
               RFC 6683, DOI 10.17487/RFC6683, August 2012,
               <https://www.rfc-editor.org/rfc/rfc6683>.
-
-   [SATA]     Hardjono, T., Hargreaves, M., Smith, N., and V.
-              Ramakrishna, "Secure Asset Transfer (SAT) Interoperability
-              Architecture, IETF, draft-ietf-satp-architecture-09",
-              February 2026, <https://datatracker.ietf.org/doc/draft-
-              ietf-satp-architecture/>.
 
    [SKYC]     Curry, M., "Blockchain for KYC: Game-changing RegTech
               innovation", August 2018, <https://www.linkedin.com/pulse/
