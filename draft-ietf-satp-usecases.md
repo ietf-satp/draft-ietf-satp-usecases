@@ -415,9 +415,10 @@ normative:
     - ins: R. Belchior
     - ins: V. Ramakrishna
     - ins: A. Chiriac
-    date: October 2026
+    - ins: M. Gfeller
+    date: December 2026
     target: https://datatracker.ietf.org/doc/draft-ietf-satp-core/
-    title: Secure Asset Transfer Protocol (SATP) Core, IETF, draft-ietf-satp-core-17
+    title: Secure Asset Transfer Protocol (SATP) Core, IETF, draft-ietf-satp-core-18
 
 --- abstract
 
@@ -828,11 +829,11 @@ This specification inherits the security considerations of {{SATA}} and {{SATP}}
 
 This document has no IANA actions.
 
-# Contributors
+# Acknowledgments
 
-{: #satp-usecases-contributors}
+{: #satp-usecases-acknowledgments}
 
-The authors would like to thank André Augusto of INESC-ID and Técnico Lisboa (Portugal), Zainan Victor Zhou of Namefi by D3Serve Labs, and Hyojin Song of Seoul National University (South Korea) for reviewing this draft, helping us improve its quality, and inspiring use cases in the areas of CBDC and DNS record maintenance, which augmented the existing use cases to show more applications for the interoperability modes listed in the SATP Architecture document.
+The authors would like to thank André Augusto of INESC-ID and Técnico Lisboa (Portugal) and Zainan Victor Zhou of Namefi by D3Serve Labs for inspiring use cases in the areas of CBDC and DNS record maintenance respectively, which augmented the pre-existing use cases to show more applications for interoperability modes listed in the SATP Architecture document. The authors would also like to thank Andy Newton (ART Area Director), Dan Voyer (Operations Directorate reviewer), Joel Halpern (Gen-ART reviewer), Ted Lemon (DNS Directorate reviewer), and Hyojin Song (Seoul National University, South Korea, and shepherd for this document) for reviewing this document and helping us improve its quality by correcting errors and making suggestions for changes.
 
 
 --- back
