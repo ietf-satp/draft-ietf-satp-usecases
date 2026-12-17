@@ -5,10 +5,10 @@
 Secure Asset Transfer Protocol                            V. Ramakrishna
 Internet-Draft                                              IBM Research
 Intended status: Informational                               T. Hardjono
-Expires: 6 June 2027                                                 MIT
+Expires: 20 June 2027                                                MIT
                                                                   C. Liu
                                                                   Huawei
-                                                         3 December 2026
+                                                        17 December 2026
 
 
                  Secure Asset Transfer (SAT) Use Cases
@@ -52,7 +52,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -90,7 +90,7 @@ Table of Contents
    7.  Interoperation Protocol Considerations
    8.  Security Considerations
    9.  IANA Considerations
-   10. Contributors
+   10. Acknowledgments
    11. References
      11.1.  Normative References
      11.2.  Informative References
@@ -982,15 +982,20 @@ Table of Contents
 
    This document has no IANA actions.
 
-10.  Contributors
+10.  Acknowledgments
 
    The authors would like to thank André Augusto of INESC-ID and Técnico
-   Lisboa (Portugal), Zainan Victor Zhou of Namefi by D3Serve Labs, and
-   Hyojin Song of Seoul National University (South Korea) for reviewing
-   this draft, helping us improve its quality, and inspiring use cases
-   in the areas of CBDC and DNS record maintenance, which augmented the
-   existing use cases to show more applications for the interoperability
-   modes listed in the SATP Architecture document.
+   Lisboa (Portugal) and Zainan Victor Zhou of Namefi by D3Serve Labs
+   for inspiring use cases in the areas of CBDC and DNS record
+   maintenance respectively, which augmented the pre-existing use cases
+   to show more applications for interoperability modes listed in the
+   SATP Architecture document.  The authors would also like to thank
+   Andy Newton (ART Area Director), Dan Voyer (Operations Directorate
+   reviewer), Joel Halpern (Gen-ART reviewer), Ted Lemon (DNS
+   Directorate reviewer), and Hyojin Song (Seoul National University,
+   South Korea, and shepherd for this document) for reviewing this
+   document and helping us improve its quality by correcting errors and
+   making suggestions for changes.
 
 11.  References
 
@@ -1023,8 +1028,9 @@ Table of Contents
               ietf-satp-architecture/>.
 
    [SATP]     Hargreaves, M., Hardjono, T., Belchior, R., Ramakrishna,
-              V., and A. Chiriac, "Secure Asset Transfer Protocol (SATP)
-              Core, IETF, draft-ietf-satp-core-17", October 2026,
+              V., Chiriac, A., and M. Gfeller, "Secure Asset Transfer
+              Protocol (SATP) Core, IETF, draft-ietf-satp-core-18",
+              December 2026,
               <https://datatracker.ietf.org/doc/draft-ietf-satp-core/>.
 
 11.2.  Informative References
